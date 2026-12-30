@@ -34,8 +34,8 @@
           <div><dt>When</dt><dd>{% if weeks > 1 %}{{ c.first_day | date: '%A' }}s, {{ c.first_day | date: '%b %-d' }} to {{ c.last_day | date: '%b %-d, %Y' }}{% else %}{{ c.first_day | date: '%A, %b %-d, %Y' }}{% endif %}</dd></div>
           <div><dt>Time</dt><dd>{{ c.starts | escape }} to {{ c.ends | escape }}</dd></div>
           <div><dt>Where</dt><dd>{{ c.where | escape }}</dd></div>
-          {% if c.spots %}<div><dt>Who</dt><dd>Adults 18 and up. {{ c.spots }} spots.</dd></div>{% endif %}
-          {% if c.price %}<div><dt>Cost</dt><dd>{% if c.price == 0 %}Free{% else %}${{ c.price }}{% endif %}</dd></div>{% endif %}
+          {% if c.spots and c.spots != '' %}<div><dt>Who</dt><dd>Adults 18 and up. {{ c.spots | escape }} spots.</dd></div>{% endif %}
+          {% if c.price and c.price != '' %}{% assign price = c.price | append: '' %}<div><dt>Cost</dt><dd>{% if price == '0' %}Free{% else %}${{ price | escape }}{% endif %}</dd></div>{% endif %}
         </dl>
       </div>
       <p class="end">{% if c.full %}This class is full.{% else %}The Register button goes here on the real site.{% endif %}</p>

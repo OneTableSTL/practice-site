@@ -53,13 +53,14 @@ content:
         required: true
       - name: spots
         label: Number of spots
-        type: number
-        options: { min: 1 }
+        description: Just the number, like 12
+        type: string # not number: scrolling over a number box on a laptop changes it
+        pattern: { regex: '^[1-9][0-9]*$', message: 'Just the number, like 12' }
       - name: price
         label: Price in dollars
         description: Just the number, like 125
-        type: number
-        options: { min: 0 }
+        type: string
+        pattern: { regex: '^[0-9]+$', message: 'Just the number, like 125' }
       - name: full
         label: Class is full
         description: Turn this on when every spot is taken
