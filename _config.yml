@@ -1,0 +1,5 @@
+title: One Table STL practice page
+collections:
+  classes:
+    output: false
+exclude: [README.md]

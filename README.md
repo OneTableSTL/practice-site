@@ -1,2 +1,1 @@
-# practice-site
-A practice page for trying the One Table STL editor
+A practice page for trying the One Table STL editor. Nothing here is final.

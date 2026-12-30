@@ -1,0 +1,75 @@
+# The forms Nikki sees in Pages CMS. The page itself is index.html.
+media:
+  - name: photos
+    label: Photos
+    input: photos
+    output: /photos
+    extensions: [jpg, jpeg, png, webp]
+    rename: random
+
+content:
+  - name: classes
+    label: Classes
+    type: collection
+    path: _classes
+    create:
+      label: Add a class
+    filename: '{primary}.md'
+    view:
+      fields: [title, first_day]
+      primary: title
+      sort: [first_day]
+      default: { sort: first_day, order: asc }
+    fields:
+      - name: title
+        label: Class name
+        type: string
+        required: true
+      - name: first_day
+        label: First day
+        type: date
+        required: true
+      - name: last_day
+        label: Last day
+        type: date
+        required: true
+      - name: starts
+        label: Start time
+        type: select
+        required: true
+        options: { values: ['8:00 AM', '8:30 AM', '9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM', '1:00 PM', '1:30 PM', '2:00 PM', '2:30 PM', '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM', '5:00 PM', '5:30 PM', '6:00 PM', '6:30 PM', '7:00 PM', '7:30 PM', '8:00 PM', '8:30 PM', '9:00 PM'] }
+      - name: ends
+        label: End time
+        type: select
+        required: true
+        options: { values: ['8:00 AM', '8:30 AM', '9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM', '1:00 PM', '1:30 PM', '2:00 PM', '2:30 PM', '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM', '5:00 PM', '5:30 PM', '6:00 PM', '6:30 PM', '7:00 PM', '7:30 PM', '8:00 PM', '8:30 PM', '9:00 PM'] }
+      - name: where
+        label: Where
+        type: text
+        required: true
+      - name: spots
+        label: Number of spots
+        type: number
+        options: { min: 1 }
+      - name: price
+        label: Price in dollars
+        description: Just the number, like 125
+        type: number
+        options: { min: 0 }
+      - name: full
+        label: Class is full
+        description: Turn this on when every spot is taken
+        type: boolean
+        default: false
+      - name: photo
+        label: Photo
+        type: image
+        options: { media: photos }
+      - name: photo_words
+        label: What the photo shows
+        description: One short sentence, for people who can't see it
+        type: string
+
+settings:
+  commit:
+    identity: app

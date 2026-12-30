@@ -1,0 +1,68 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Practice page | One Table STL</title>
+<link rel="icon" href="{{ '/art/icon.svg' | relative_url }}">
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+<header><span class="logo"><img src="{{ '/art/logo.svg' | relative_url }}" alt="One Table" width="230" height="46"></span><b class="tag">Practice</b></header>
+<main class="cloth">
+  <div class="note">
+    <h1>Try it, Nikki!</h1>
+    <p>Change anything you like. This isn’t your real website, and nobody can sign up here.</p>
+    <p class="when">Last changed <time id="built" datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: '%b %-d, %-I:%M %p' }} UTC</time></p>
+    <button class="go" id="check">Show my latest changes</button>
+    <p id="say" role="status"></p>
+  </div>
+  <div class="places">
+  {% for c in site.classes %}
+    {% assign first = c.first_day | date: '%s' | plus: 0 %}
+    {% assign last = c.last_day | date: '%s' | plus: 0 %}
+    {% assign weeks = last | minus: first | plus: 43200 | divided_by: 604800 | plus: 1 %}
+    <article>
+      <h2>{{ c.title | escape }}</h2>
+      <div class="set"><img src="{{ '/art/fork.svg' | relative_url }}" alt="" width="40" height="168"><p class="plate">{% if c.full %}<b>Full</b><span>for this class</span>{% elsif weeks > 1 %}<b>{{ weeks }}</b><span>weeks in the kitchen</span>{% else %}<b>1</b><span>day in the kitchen</span>{% endif %}</p><img src="{{ '/art/knife.svg' | relative_url }}" alt="" width="40" height="168"></div>
+      <div class="sheet">
+        {% if c.photo and c.photo != '' %}<img class="snap" src="{{ c.photo | relative_url }}" alt="{{ c.photo_words | escape }}">{% endif %}
+        <dl>
+          <div><dt>When</dt><dd>{% if weeks > 1 %}{{ c.first_day | date: '%A' }}s, {{ c.first_day | date: '%b %-d' }} to {{ c.last_day | date: '%b %-d, %Y' }}{% else %}{{ c.first_day | date: '%A, %b %-d, %Y' }}{% endif %}</dd></div>
+          <div><dt>Time</dt><dd>{{ c.starts | escape }} to {{ c.ends | escape }}</dd></div>
+          <div><dt>Where</dt><dd>{{ c.where | escape }}</dd></div>
+          {% if c.spots %}<div><dt>Who</dt><dd>Adults 18 and up. {{ c.spots }} spots.</dd></div>{% endif %}
+          {% if c.price %}<div><dt>Cost</dt><dd>{% if c.price == 0 %}Free{% else %}${{ c.price }}{% endif %}</dd></div>{% endif %}
+        </dl>
+      </div>
+      <p class="end">{% if c.full %}This class is full.{% else %}The Register button goes here on the real site.{% endif %}</p>
+    </article>
+  {% else %}
+    <article><h2>New classes coming soon</h2></article>
+  {% endfor %}
+  </div>
+</main>
+<script>
+{
+  const built = document.getElementById('built'), say = document.getElementById('say'), check = document.getElementById('check');
+  const show = d => new Date(d).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const now = built.dateTime;
+  built.textContent = show(now);
+  // Ask for a fresh copy of the page, because phones and GitHub both keep an old one for up to ten minutes
+  check.addEventListener('click', async () => {
+    check.disabled = true; say.textContent = 'Checking…';
+    try {
+      const page = await (await fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' })).text();
+      const m = page.match(/id="built" datetime="([^"]+)"/);
+      if (m && m[1] !== now) { location.replace(location.pathname + '?t=' + Date.now()); return; }
+      say.textContent = 'Nothing new yet. If you just pressed Save, give it a minute and try again.';
+    } catch { say.textContent = 'Couldn’t check. Make sure you’re online, then try again.'; }
+    check.disabled = false;
+  });
+}
+</script>
+</body>
+</html>
