@@ -31,10 +31,12 @@ content:
         label: First day
         type: date
         required: true
+        default: ""
       - name: last_day
         label: Last day
         type: date
         required: true
+        default: ""
       - name: starts
         label: Start time
         type: select
