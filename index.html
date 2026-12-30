@@ -15,10 +15,24 @@
 <main class="cloth">
   <div class="note">
     <h1>Try it, Nikki!</h1>
-    <p>Change anything you like. This isn’t your real website, and nobody can sign up here.</p>
-    <p class="when">Last changed <time id="built" datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: '%b %-d, %-I:%M %p' }} UTC</time></p>
-    <button class="go" id="check">Show my latest changes</button>
-    <p id="say" role="status"></p>
+    <p>This isn’t your real website, and nobody can sign up here. Change anything you like.</p>
+    <ol>
+      <li><b>Open your classes</b>
+        <p>Type your One Table email and tap Continue with email. Then follow the message they send you.</p>
+        <a class="go" href="https://app.pagescms.org/github/OneTableSTL/practice-site/main/collection/classes" target="_blank" rel="noopener">Open the editor</a>
+        <p>If you don’t see your class list after that, come back and tap this button again.</p></li>
+      <li><b>Change something</b>
+        <p>Tap One Table Market Kitchen and change the number of spots. Then tap Save at the top.</p></li>
+      <li><b>Add a photo</b>
+        <p>This page is public, so use a photo of food, not people.</p>
+        <p>iPhone photos can save where you were. To stop that, open Settings, then Privacy &amp; Security, Location Services, Camera, and choose Never.</p>
+        <p>Now take a new photo. In the editor, scroll down and tap Upload. Wait until you see the photo, then tap Save.</p></li>
+      <li><b>See it here</b>
+        <p>Come back to this page. Changes take about a minute.</p>
+        <button class="go" id="check">Show my changes</button>
+        <p id="say" role="status"></p></li>
+    </ol>
+    <p class="when">This page last changed <time id="built" datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: '%b %-d, %-I:%M %p' }} UTC</time></p>
   </div>
   <div class="places">
   {% for c in site.classes %}

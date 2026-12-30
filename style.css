@@ -51,7 +51,13 @@ header::after{content:"";position:absolute;inset:0 0 9px;z-index:-2;box-shadow:0
 .note,.places{max-width:640px;margin:0 auto}
 .note{background:#fff;padding:26px 26px 30px;margin-bottom:26px;clip-path:polygon(0 5px,99% 0,100% calc(100% - 6px),1% 100%)}
 .note p{margin-top:12px}.when{font-weight:700}
-.note .go{margin-top:18px;border:0;font:inherit;font-weight:700;cursor:pointer}.note .go:disabled{background:#4b5872}
+.note ol{list-style:none;counter-reset:s;margin:26px 0 0;padding:0;display:grid;gap:26px}
+.note li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;column-gap:14px;justify-items:start}
+.note li>*{grid-column:2}
+.note li::before{content:counter(s);grid-column:1;grid-row:1/span 2;font:900 26px/42px "Londrina Solid","Arial Narrow",sans-serif;width:44px;height:44px;text-align:center;background:var(--yel);clip-path:polygon(4% 0,100% 5%,96% 100%,0 95%)}
+.note li b{font-size:28px;padding-top:7px}.note li p{margin-top:8px}
+.note .when{margin-top:28px}
+.note .go{margin-top:16px;border:0;font:inherit;font-weight:700;cursor:pointer}.note .go:disabled{background:#4b5872}
 #say:empty{display:none}
 h1{font-size:46px}h2{font-size:40px}
 .places{display:grid;gap:24px}
@@ -71,3 +77,4 @@ dl>div:first-child{border-top:0}
 dt{font-weight:700}
 .end{margin-top:20px;font-weight:700}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:350px){.logo img{height:31px}.tag{padding:9px 12px 11px}}
